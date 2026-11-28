@@ -1,0 +1,37 @@
+.admin-workspace, .admin-content { min-width: 0; }
+.admin-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.admin-heading p { margin: .5rem 0 1rem; }
+.admin-rail { display: flex; flex-wrap: wrap; gap: .4rem; border-bottom: 1px solid var(--border, #b7c5bc); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+.admin-rail .nav-link { width: auto; padding: .65rem 1rem; }
+.admin-content .page-intro { margin-top: 0; }
+.admin-content > .paper-panel, .admin-content > .dashboard-cards { margin-bottom: 1.5rem; }
+.admin-stats { grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); }
+.admin-stat { display: flex; flex-direction: column; gap: .5rem; }
+.admin-stat strong { font-size: 2rem; }
+.admin-stat small { opacity: .75; }
+.admin-chart { width: 100%; height: auto; }
+.admin-chart text { fill: currentColor; font-size: 13px; }
+.admin-chart rect { fill: #6c9c79; }
+.admin-attention { display: grid; gap: .75rem; padding-left: 1.2rem; }
+.admin-filters { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+.admin-filters > * { flex: 1 1 150px; min-width: 0; }
+.admin-table-scroll { overflow-x: auto; max-width: 100%; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: .85rem; text-align: left; }
+.admin-table caption { text-align: left; padding: .75rem 0; font-weight: 600; }
+.admin-table th, .admin-table td { padding: .85rem .6rem; border-bottom: 1px solid var(--border, #b7c5bc); vertical-align: top; overflow-wrap: anywhere; }
+.admin-table th { font-weight: 600; }
+.admin-table small { display: block; font-weight: 400; margin-top: .35rem; }
+.admin-table pre { max-width: 240px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.admin-services > div { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; }
+.admin-services dd { margin: 0; }
+.admin-review-comment { white-space: pre-wrap; overflow-wrap: anywhere; }
+.admin-content .form-hint { overflow-wrap: anywhere; }
+.admin-workspace :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 700px) {
+  .admin-rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-rail .nav-link { justify-content: center; padding: .6rem .3rem; }
+  .admin-content .dashboard-cards { grid-template-columns: minmax(0, 1fr); }
+  .admin-content .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-content .paper-panel { padding: 1rem; min-width: 0; }
+  .admin-table { min-width: 600px; }
+}

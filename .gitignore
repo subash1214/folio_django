@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Django & Local Data
+db.sqlite3
+staticfiles/
+media/uploads/
+.pgdata/
+
+# Node
+frontend/node_modules/
+
+# Environment Variables
+.env
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

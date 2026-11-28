@@ -1,0 +1,14 @@
+import { useState } from 'react'
+import { Alert, Button, MenuItem, TextField } from '@mui/material'
+import { Link } from 'react-router-dom'
+import { useProgress, useShelf, useStats } from '../hooks/queries'
+import RequireAuth from '../components/RequireAuth'
+import { Cover, Empty } from '../UI'
+import { normalizeBook } from '../lib'
+
+export default function ShelfPage() {
+  const shelf = useShelf(), stats = useStats(), progress = useProgress()
+  const [filter, setFilter] = useState('all')
+  const rows = shelf.data?.filter(item => filter === 'all' || item.status === filter) || []
+  return <><div className="page-intro"><span className="eyebrow">A COLLECTION OF POSSIBILITIES</span><h1>Your bookshelf, your world.</h1><p>The stories you’re living in, and the ones you’ll live in next.</p></div><RequireAuth><div className="shelf-stats">{[['saved', 'books on your shelf'], ['reading', 'worlds in progress'], ['finished', 'stories completed'], ['pagesRead', 'pages explored']].map(([key, label]) => <div key={key}><strong>{stats.data?.[key] || 0}</strong><span>{label}</span></div>)}</div><div className="shelf-tabs">{[['all', 'All books'], ['want', 'Want to read'], ['reading', 'Currently reading'], ['finished', 'Finished']].map(([key, label]) => <button key={key} className={filter === key ? 'selected' : ''} onClick={() => setFilter(key)}>{label}</button>)}</div>{shelf.error && <Alert severity="error">{shelf.error.message}</Alert>}{progress.error && <Alert severity="error">{progress.error.message}</Alert>}<div className="shelf-reading-grid">{rows.map(item => <article className="shelf-reading-card" key={item.book.bookId}><Link to={`/books/${item.book.bookId}`}><Cover book={normalizeBook(item.book)}/></Link><div><span className="eyebrow">{item.book.genreName}</span><h2>{item.book.title}</h2><p>{item.book.author}</p>{item.totalPages > 0 && <><progress value={item.currentPage} max={item.totalPages}/><span className="progress-caption">Page {item.currentPage} of {item.totalPages}</span></>}<TextField size="small" select label="Reading status" value={item.status} onChange={e => progress.mutate({ bookId: item.book.bookId, status: e.target.value, currentPage: item.currentPage, totalPages: item.totalPages, currentChapter: item.currentChapter, location: item.location })}><MenuItem value="want">Want to read</MenuItem><MenuItem value="reading">Currently reading</MenuItem><MenuItem value="finished">Finished</MenuItem></TextField><Button component={Link} to={item.book.canRead ? `/read/${item.book.bookId}` : `/books/${item.book.bookId}`} variant="contained">{item.book.canRead ? 'Open reading room' : 'View book'}</Button></div></article>)}</div>{!shelf.isPending && !rows.length && <Empty icon="shelf" title="Room for another story">Find something that catches your eye in Discover.<Link className="button primary" to="/">Explore the catalog</Link></Empty>}</RequireAuth></>
+}
